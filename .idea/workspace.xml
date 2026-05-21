@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="76347c1e-4374-43ca-8626-5fc397117ea9" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../BackEnd/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/EcommerceApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/EcommerceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/ProductRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/ProductRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/UserRepo.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/UserRepo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/CartController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/CartController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/ProdcutController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/ProdcutController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/com/example/ecommerce/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/configurations/CustomOAuth2SuccessHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/configurations/JwtFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/java/configurations/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/java/configurations/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../BackEnd/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../BackEnd/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/ex.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/App.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/HomePage.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/HomePage.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/HomePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/HomePage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/CartList.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/CartList.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/Login.jsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/ProductForm.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/ProductForm.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/ProductForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/ProductForm.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/ProductList.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/ProductList.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/ProductList.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/ProductList.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/components/Sidebar.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/components/Sidebar.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/service/productService.js" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/service/productService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/src/styles/Sidebar.css" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/src/styles/Sidebar.css" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3DdTXtscAh9WpZYCvgudXDzunmf" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/SaiKarthikeyaKambala/FirstProject/Microservices",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="76347c1e-4374-43ca-8626-5fc397117ea9" name="Changes" comment="" />
+      <created>1778610991384</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1778610991384</updated>
+      <workItem from="1778610993177" duration="1325000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
