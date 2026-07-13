@@ -26,6 +26,16 @@ public class Product {
 	private String prodname;
 	@Column(name = "category")
 	private String category;
+	@Column(name = "description")
+	private String description;
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
 	public String getCategory() {
 		return category;

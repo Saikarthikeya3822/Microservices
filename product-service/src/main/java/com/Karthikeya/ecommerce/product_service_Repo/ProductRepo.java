@@ -23,4 +23,10 @@ public interface ProductRepo extends JpaRepository<Product, Integer> {
 			+ "CASE WHEN :priceRange = 'low' THEN p.price END ASC, "
 			+ "CASE WHEN :priceRange = 'high' THEN p.price END DESC")
 	List<Product> filterProducts(@Param("status") String status, @Param("priceRange") String priceRange);
+
+	List<Product> findByCategoryAndProdidNot(String category, Integer prodid);
+
+	List<Product> findByCategory(String category);
+
+    List<Product> findByProdidIn(List<Integer> prodIds);
 }

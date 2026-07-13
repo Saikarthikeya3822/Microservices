@@ -23,7 +23,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(request -> request
 
                 // Public endpoints if any
-                .requestMatchers("/actuator/**")
+                .requestMatchers("/actuator/**","/db/**","/embedding/**")
                 .permitAll()
 
                 // AI endpoints secured

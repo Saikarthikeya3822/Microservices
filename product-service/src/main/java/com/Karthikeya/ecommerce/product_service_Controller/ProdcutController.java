@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.Karthikeya.ecommerce.product_service_DTO.ProductDto;
 import com.Karthikeya.ecommerce.product_service_Model.Product;
 import com.Karthikeya.ecommerce.product_service_Service.ProductService;
 
@@ -38,11 +39,8 @@ public class ProdcutController {
 	@PostMapping(value = "/addproduct", consumes = "multipart/form-data")
 	public ResponseEntity<?> addProduct(@RequestPart Product product,
 			@RequestPart(value = "imageFile", required = false) MultipartFile imageFile) {
-		System.out.println("Inside addProduct controller ");
-		System.out.println("Inside addProduct controller product: "+product.getProdname());
- 
+
 		try {
-			 System.out.println("👉 image File is :"+imageFile);
 			if (imageFile == null) {
 				return new ResponseEntity<>("No image file received", HttpStatus.BAD_REQUEST);
 			}
@@ -54,8 +52,9 @@ public class ProdcutController {
 	}
 
 	@GetMapping("/{id}")
-	public Optional<Product> getproducts(@PathVariable int id) {
-		return service.getProductById(id);
+	public ResponseEntity<Product> getProductById(@PathVariable int id) {
+
+		return service.getProductById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
 	}
 
 	@DeleteMapping("/deleteallproducts")
@@ -92,4 +91,21 @@ public class ProdcutController {
 		return ResponseEntity.ok(service.filterProducts(status, price));
 	}
 
+	@GetMapping("/comparison-options/{id}")
+	public ResponseEntity<List<Product>> getComparisonOptions(@PathVariable Integer id) {
+
+		return ResponseEntity.ok(service.getComparisonOptions(id));
+	}
+
+	@GetMapping("/category/{category}")
+	public ResponseEntity<List<Product>> getProductsByCategory(@PathVariable String category) {
+
+		return ResponseEntity.ok(service.getProductsByCategory(category));
+	}
+
+	@PostMapping("/by-ids")
+	public ResponseEntity<List<ProductDto>> getProductsByIds(@RequestBody List<Integer> productIds) {
+
+		return ResponseEntity.ok(service.getProductsByIds(productIds));
+	}
 }

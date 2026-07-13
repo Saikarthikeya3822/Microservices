@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import com.Karthikeya.ecommerce.cart_service_Model.Cart;
 
 @Repository
-public interface CartRepository extends JpaRepository<Cart, Long> {
+public interface CartRepository extends JpaRepository<Cart, Integer> {
 
 	List<Cart> findByUserid(UUID userid);
 

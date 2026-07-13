@@ -11,6 +11,15 @@ public class Product {
 	private int prodId;
 	private String prodname;
 	private String category;
+	private String description; // ADD HERE
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
 
 	public String getCategory() {
 		return category;

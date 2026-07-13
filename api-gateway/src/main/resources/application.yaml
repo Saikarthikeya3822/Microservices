@@ -19,13 +19,13 @@ spring:
               predicates:
                 - Path=/register,/login,/user/**
 
-            # ✅ PRODUCT SERVICE (APIs)
+            # ✅ PRODUCT SERVICE
             - id: product-service
               uri: lb://product-service
               predicates:
                 - Path=/products/**
 
-            # 🔥 PRODUCT IMAGES
+            # ✅ PRODUCT IMAGES
             - id: product-images
               uri: lb://product-service
               predicates:
@@ -43,13 +43,18 @@ spring:
               predicates:
                 - Path=/orders/**
 
-            # 🔥🔥🔥 AI SERVICE (NEW ADDITION)
+            # ✅ AI SERVICE
             - id: ai-service
               uri: lb://ai-service
               predicates:
-                - Path=/ai,/agent/,/springai/**
+                - Path=/ai/**,/agent/**,/springai/**
 
-      # 🌐 CORS CONFIG
+            # ✅ USER ACTIVITY SERVICE
+            - id: user-activity-service
+              uri: lb://user-activity-service
+              predicates:
+                - Path=/activities/**
+
       globalcors:
         corsConfigurations:
           '[/**]':

@@ -9,34 +9,32 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 @Configuration
 public class RedisConfig {
 
-	@Bean
-	public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory connectionFactory) {
+    @Bean
+    public RedisTemplate<String, Object> redisTemplate(
+            RedisConnectionFactory connectionFactory,
+            ObjectMapper objectMapper) {
 
-		RedisTemplate<String, Object> template = new RedisTemplate<>();
+        RedisTemplate<String, Object> template =
+                new RedisTemplate<>();
 
-		template.setConnectionFactory(connectionFactory);
+        template.setConnectionFactory(connectionFactory);
 
-		// KEY SERIALIZER
+        GenericJackson2JsonRedisSerializer serializer =
+                new GenericJackson2JsonRedisSerializer(objectMapper);
 
-		template.setKeySerializer(new StringRedisSerializer());
+        template.setKeySerializer(new StringRedisSerializer());
+        template.setValueSerializer(serializer);
 
-		// VALUE SERIALIZER
+        template.setHashKeySerializer(new StringRedisSerializer());
+        template.setHashValueSerializer(serializer);
 
-		template.setValueSerializer(new GenericJackson2JsonRedisSerializer());
+        template.afterPropertiesSet();
 
-		// HASH KEY SERIALIZER
-
-		template.setHashKeySerializer(new StringRedisSerializer());
-
-		// HASH VALUE SERIALIZER
-
-		template.setHashValueSerializer(new GenericJackson2JsonRedisSerializer());
-
-		template.afterPropertiesSet();
-
-		return template;
-	}
+        return template;
+    }
 }

@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.Karthikeya.ecommerce.product_service_DTO.ProductDto;
 import com.Karthikeya.ecommerce.product_service_Model.Product;
 import com.Karthikeya.ecommerce.product_service_Repo.ProductRepo;
 
@@ -40,9 +41,6 @@ public class ProductService {
 		String fileName = System.currentTimeMillis() + "_" + imageFile.getOriginalFilename();
 
 		Path filePath = Paths.get(UPLOAD_DIR + fileName);
-
-        // 🔍 DEBUG (very important)
-        System.out.println("Saving file to: " + filePath.toAbsolutePath());
 		// 🔥 save file
 		Files.write(filePath, imageFile.getBytes());
 
@@ -96,5 +94,25 @@ public class ProductService {
 	@Transactional
 	public List<Product> filterProducts(String status, String price) {
 		return productRepo.filterProducts(status, price);
+	}
+
+	public List<Product> getComparisonOptions(Integer productId) {
+
+		Product currentProduct = productRepo.findById(productId)
+				.orElseThrow(() -> new RuntimeException("Product not found"));
+
+		return productRepo.findByCategoryAndProdidNot(currentProduct.getCategory(), productId);
+	}
+
+	public List<Product> getProductsByCategory(String category) {
+		return productRepo.findByCategory(category);
+	}
+
+	public List<ProductDto> getProductsByIds(List<Integer> productIds) {
+
+		List<Product> products = productRepo.findByProdidIn(productIds);
+
+		return products.stream().map(product -> new ProductDto(product.getProdid(), product.getProdname(),
+				product.getPrice(), product.getImageUrl())).toList();
 	}
 }

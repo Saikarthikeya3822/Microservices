@@ -11,7 +11,7 @@ import org.springframework.context.annotation.ComponentScan;
 		"com.Karthikeya.ecommerce.Ai_service_1_controller", "com.Karthikeya.ecommerce.Ai_service_2_Model",
 		"com.Karthikeya.ecommerce.Ai_service_3_ai_orchestration", "com.Karthikeya.ecommerce.Ai_service_4_memory",
 		"com.Karthikeya.ecommerce.Ai_service_5_Tools" ,"com.Karthikeya.ecommerce.Ai_service_6_external_clients",
-		"com.Karthikeya.ecommerce.Ai_service_7_config", "com.Karthikeya.ecommerce.Ai_service_8_util" })
+		"com.Karthikeya.ecommerce.Ai_service_7_config", "com.Karthikeya.ecommerce.Ai_service_8_util","com.Karthikeya.ecommerce.Ai_service_9_rag.Controller","com.Karthikeya.ecommerce.Ai_service_9_rag.Model","com.Karthikeya.ecommerce.Ai_service_9_rag.Service"})
 
 @EntityScan(basePackages = "com.Karthikeya.ecommerce.Ai_service_2_Model" // ✅ Entities need this
 )

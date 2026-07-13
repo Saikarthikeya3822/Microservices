@@ -16,97 +16,66 @@ import com.Karthikeya.ecommerce.Ai_service_8_util.SecurityUtil;
 @Service
 public class AIProductTool {
 
-    private static final Logger logger =
-            LoggerFactory.getLogger(AIProductTool.class);
+	private static final Logger logger = LoggerFactory.getLogger(AIProductTool.class);
 
-    private final ProductClient productClient;
+	private final ProductClient productClient;
+	private String token;
+	
+	public String getToken() {
+		return token;
+	}
 
-    public AIProductTool(ProductClient productClient) {
-        this.productClient = productClient;
-    }
+	public void setToken(String token) {
+		this.token = token;
+	}
 
-    @Tool(
-        name = "searchProducts",
-        description = """
-            Search ecommerce products using category and budget.
+	public AIProductTool(ProductClient productClient) {
+		this.productClient = productClient;
+	}
 
-            Example:
-            - category=laptop
-            - budget=50000
+	@Tool(name = "searchProducts", description = """
+			Search ecommerce products using category and budget.
 
-            Returns matching active products.
-            """
-    )
-    public List<Product> searchProducts(
-            String category,
-            Double budget
-            ) {
+			Example:
+			- category=laptop
+			- budget=50000
 
-        logger.info(
-                "AI requested product search category={} budget={}",
-                category,
-                budget
-        );
-        String token = SecurityUtil.getTokenFromSecurityContext();
-        System.out.println("Token in AIProductTool: " + token);
+			Returns matching active products.
+			""")
+	public List<Product> searchProducts(String category, Double budget) {
 
-        // Fetch all products
-        List<Product> products =
-        		productClient.getAllProducts(
-        		        "Bearer " + token
-        		);
-        logger.info(
-                "Fetched {} products from product-service",
-                products.size()
-        );
+		logger.info("AI requested product search category={} budget={}", category, budget);
+		// Fetch all products
+		logger.info("Fetched token={}", token);
+		List<Product> products = productClient.getAllProducts(token);
+		logger.info("Fetched {} products from product-service", products.size());
 
-        // Active products only
-        products = products.stream()
-                .filter(Product::isActive)
-                .collect(Collectors.toList());
+		// Active products only
+		products = products.stream().filter(Product::isActive).collect(Collectors.toList());
 
-        logger.info(
-                "Active products count: {}",
-                products.size()
-        );
+		logger.info("Active products count: {}", products.size());
 
-        // Category filtering
-        if (category != null && !category.isBlank()) {
+		// Category filtering
+		if (category != null && !category.isBlank()) {
 
-            products = products.stream()
-                    .filter(p ->
-                            p.getCategory() != null &&
-                            p.getCategory()
-                             .equalsIgnoreCase(category))
-                    .collect(Collectors.toList());
+			products = products.stream()
+					.filter(p -> p.getCategory() != null && p.getCategory().equalsIgnoreCase(category))
+					.collect(Collectors.toList());
 
-            logger.info(
-                    "After category filter: {}",
-                    products.size()
-            );
-        }
+			logger.info("After category filter: {}", products.size());
+		}
 
-        // Budget filtering
-        if (budget != null) {
+		// Budget filtering
+		if (budget != null) {
 
-            products = products.stream()
-                    .filter(p ->
-                            p.getPrice().compareTo(
-                                    BigDecimal.valueOf(budget)
-                            ) <= 0)
-                    .collect(Collectors.toList());
+			products = products.stream().filter(p -> p.getPrice().compareTo(BigDecimal.valueOf(budget)) <= 0)
+					.collect(Collectors.toList());
 
-            logger.info(
-                    "After budget filter: {}",
-                    products.size()
-            );
-        }
+			logger.info("After budget filter: {}", products.size());
+		}
 
-        logger.info(
-                "Final filtered products count={}",
-                products.size()
-        );
+		logger.info("Final filtered products count={}", products.size());
 
-        return products;
-    }
+		return products;
+	}
 }
