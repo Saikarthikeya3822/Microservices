@@ -13,12 +13,12 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 	public SecurityConfig() {
-		System.out.println("✅ Security Config in productservice Loaded!");
+		System.out.println("Common Security Config Loaded!");
 	}
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-		System.out.println("✅ SecurityFilterChain is being built...");
+		System.out.println("Building Common SecurityFilterChain...");
 
 		http.cors(Customizer.withDefaults()).csrf(AbstractHttpConfigurer::disable)
 				.authorizeHttpRequests(
